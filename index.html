@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Li Auto Oʻzbekiston — Rasmiy Diler Prototipi | liauto.com.uz</title>
+  <meta name="description" content="Li Auto (Lixiang) avtomobillarining Oʻzbekistondagi rasmiy dileri. Li L6, L7, L8, L9 va MEGA modellari, narxlari, konfigurator va test-drayv." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Li Auto O'zbekiston">
+        <img src="modellar/logos/li-logo-white.webp" alt="Li Auto" style="height:26px; width:auto;" />
+        <div class="logo-text">
+          <span class="logo-sub" data-i18n="brand_sub">Oʻzbekiston • Vector Auto</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu">
+        <a href="#models" class="nav-link" data-i18n="nav_models">Modellar</a>
+        <a href="#compare" class="nav-link" data-i18n="nav_compare">Taqqoslash</a>
+        <a href="#configurator" class="nav-link" data-i18n="nav_config">Konfigurator</a>
+        <a href="#calculator" class="nav-link" data-i18n="nav_credit">Kredit</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-controls">
+          <div class="switch-group" role="group" aria-label="Valyutani tanlash">
+            <button class="curr-btn active" data-curr="uzs">UZS</button>
+            <button class="curr-btn" data-curr="usd">USD</button>
+          </div>
+          <span class="ctrl-divider"></span>
+          <div class="switch-group" role="group" aria-label="Tilni tanlash">
+            <button class="lang-btn active" data-lang="uz">UZ</button>
+            <button class="lang-btn" data-lang="ru">RU</button>
+          </div>
+        </div>
+
+        <button class="leads-pill" id="myLeadsBtn" type="button" title="Arizalar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+          <span class="leads-badge" id="leadsCount">0</span>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm" data-i18n="btn_testdrive">Test-drayv</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menyu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img id="heroSlideImg" src="modellar/slides/slide-1.webp" alt="Li Auto Oʻzbekiston" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span data-i18n="hero_badge">Oʻzbekistondagi Rasmiy Diler • Vector Auto Holding</span>
+      </div>
+      <h1 class="hero-title" data-i18n="hero_title">
+        Kelajak harakati.<br />Oila va biznes uchun.
+      </h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Li Auto (Lixiang) intellektual EREV va elektr avtomobillari — 1 400 km gacha yurish zaxirasi, pnevmatik qulaylik va rasmiy 5 yillik zavod kafolati bilan.
+      </p>
+      <div class="hero-cta">
+        <a href="#models" class="btn btn-primary btn-lg" data-i18n="hero_cta_models">Modellarni koʻrish</a>
+        <a href="#configurator" class="btn btn-outline btn-lg" data-i18n="hero_cta_config">Narxni hisoblash</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-val">1 412 km</span>
+          <span class="stat-label" data-i18n="stat_range">Umumiy yurish zaxirasi</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val">5.2 sek</span>
+          <span class="stat-label" data-i18n="stat_accel">0–100 km/soat tezlanish</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val">5 yil</span>
+          <span class="stat-label" data-i18n="stat_warranty">Rasmiy zavod kafolati</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val">449 o.k.</span>
+          <span class="stat-label" data-i18n="stat_power">Toʻliq uzatma (AWD)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Models Catalog Section -->
+  <section class="section section-light" id="models">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-i18n="models_kicker">MODELLAR QATORI</span>
+          <h2 class="section-title" data-i18n="models_title">Oʻzingizga mos Li Auto ni tanlang</h2>
+        </div>
+        <div class="filter-tabs" id="modelFilters">
+          <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Barchasi</button>
+          <button class="filter-btn" data-filter="erev" data-i18n="filter_erev">EREV Gibrid</button>
+          <button class="filter-btn" data-filter="bev" data-i18n="filter_bev">100% Elektr</button>
+          <button class="filter-btn" data-filter="5seat" data-i18n="filter_5">5 Oʻrindiqli</button>
+          <button class="filter-btn" data-filter="6seat" data-i18n="filter_6">6–7 Oʻrindiqli</button>
+        </div>
+      </div>
+
+      <div class="models-grid" id="modelsGrid">
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- In-Stock Ready for Delivery Section -->
+  <section class="section section-dark" id="instock">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-i18n="stk_kicker">TEZKOR YETKAZIB BERISH</span>
+          <h2 class="section-title" data-i18n="stk_title">Shourumda mavjud avtomobillar</h2>
+        </div>
+        <div class="filter-tabs" id="stockFilters">
+          <button class="filter-btn active" data-sfilter="all" data-i18n="filter_all">Barchasi</button>
+          <button class="filter-btn" data-sfilter="ready" data-i18n="stk_ready">Bugun olib ketish</button>
+          <button class="filter-btn" data-sfilter="transit" data-i18n="stk_transit">Yoʻlda (7 kun)</button>
+        </div>
+      </div>
+
+      <div class="instock-grid" id="instockGrid">
+        <!-- Populated by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Model Comparison Section -->
+  <section class="section section-gray" id="compare">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-i18n="cmp_kicker">TAQQOSLASH</span>
+          <h2 class="section-title" data-i18n="cmp_title">Modellarni yonma-yon solishtiring</h2>
+        </div>
+      </div>
+
+      <div class="compare-box">
+        <div class="compare-selectors">
+          <div class="cmp-select-wrap">
+            <label for="cmpSelect1" data-i18n="cmp_m1">1-model</label>
+            <select id="cmpSelect1"></select>
+          </div>
+          <div class="cmp-select-wrap">
+            <label for="cmpSelect2" data-i18n="cmp_m2">2-model</label>
+            <select id="cmpSelect2"></select>
+          </div>
+          <div class="cmp-select-wrap">
+            <label for="cmpSelect3" data-i18n="cmp_m3">3-model</label>
+            <select id="cmpSelect3"></select>
+          </div>
+        </div>
+        <div class="compare-table-wrap">
+          <table class="compare-table" id="compareTable">
+            <!-- Populated by js/app.js -->
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Configurator Section -->
+  <section class="section section-dark" id="configurator">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" data-i18n="config_kicker">ONLAYN KONFIGURATOR</span>
+          <h2 class="section-title" data-i18n="config_title">Avtomobilingizni oʻzingiz yigʻing</h2>
+        </div>
+      </div>
+
+      <div class="config-wrapper">
+        <div class="config-preview">
+          <div class="config-stage">
+            <span class="config-badge" id="cfgBadge">EREV • Flagman</span>
+            <img id="cfgImage" src="modellar/li-l9/model.png" alt="Tanlangan model" />
+            <div class="config-color-tint" id="cfgColorTint"></div>
+          </div>
+          <div class="config-summary-bar">
+            <div>
+              <span class="cfg-label" data-i18n="cfg_selected">Tanlangan komplektatsiya</span>
+              <h3 id="cfgTitle">Li L9 Ultra</h3>
+              <p id="cfgSubtitle">Qora Obsidiyan • Krem Nappa</p>
+            </div>
+            <div class="cfg-price-box">
+              <span class="cfg-label" data-i18n="cfg_price_label">Taxminiy narxi</span>
+              <div class="cfg-price-uzs" id="cfgPriceUzs">999 900 000 soʻm</div>
+              <div class="cfg-price-usd" id="cfgPriceUsd">≈ $78,900</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-controls">
+          <div class="cfg-group">
+            <label class="cfg-group-title" data-i18n="cfg_step1">1. Modelni tanlang</label>
+            <div class="cfg-pills" id="cfgModelPills"></div>
+          </div>
+
+          <div class="cfg-group">
+            <label class="cfg-group-title" data-i18n="cfg_step2">2. Komplektatsiya</label>
+            <div class="cfg-pills" id="cfgTrimPills"></div>
+          </div>
+
+          <div class="cfg-group">
+            <label class="cfg-group-title" data-i18n="cfg_step3">3. Kuzov rangi</label>
+            <div class="cfg-swatches" id="cfgExtSwatches"></div>
+          </div>
+
+          <div class="cfg-group">
+            <label class="cfg-group-title" data-i18n="cfg_step4">4. Salon rangi</label>
+            <div class="cfg-swatches" id="cfgIntSwatches"></div>
+          </div>
+
+          <div class="cfg-actions">
+            <button class="btn btn-primary btn-lg btn-block" id="cfgOrderBtn" data-i18n="cfg_order_btn">
+              Ushbu komplektatsiyani buyurtma qilish
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology & Interior Section -->
+  <section class="section section-light" id="technology">
+    <div class="container">
+      <div class="tech-grid">
+        <div class="tech-visual">
+          <img id="techVisualImg" src="modellar/tech/erev.webp" alt="Li Auto Texnologiyalari" />
+          <div class="tech-floating-card">
+            <span class="tech-float-num">15.7" × 2</span>
+            <span class="tech-float-text" data-i18n="tech_float">3K OLED Sensorli Ekranlar & Qualcomm Snapdragon 8295</span>
+          </div>
+        </div>
+
+        <div class="tech-content">
+          <span class="section-kicker" data-i18n="tech_kicker">INNOVATSIYA VA QULAYLIK</span>
+          <h2 class="section-title" data-i18n="tech_title">Har bir kilometrda aqlli texnologiya</h2>
+
+          <div class="tech-tabs" id="techTabs">
+            <button class="tech-tab active" data-tech="erev" data-i18n="tech_tab_erev">EREV Tizimi</button>
+            <button class="tech-tab" data-tech="cabin" data-i18n="tech_tab_cabin">Aqlli Salon</button>
+            <button class="tech-tab" data-tech="air" data-i18n="tech_tab_air">Pnevmo-osma</button>
+            <button class="tech-tab" data-tech="adas" data-i18n="tech_tab_adas">AD Max Avtopilot</button>
+          </div>
+
+          <div class="tech-panel" id="techPanel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fuel & Cost Savings Calculator -->
+  <section class="section section-dark" id="savings">
+    <div class="container">
+      <div class="savings-card">
+        <div class="savings-left">
+          <span class="section-kicker" data-i18n="sav_kicker">TEJAMKORLIK KALKULYATORI</span>
+          <h2 class="section-title" data-i18n="sav_title">EREV bilan qancha mablagʻ tejaysiz?</h2>
+          <p class="savings-desc" data-i18n="sav_desc">
+            Oddiy 3.0L benzinli SUV (14 L / 100 km) bilan Li Auto EREV xarajatlarini solishtiring.
+          </p>
+
+          <div class="calc-field" style="margin-top:24px;">
+            <div class="calc-field-head">
+              <label for="savKmRange" data-i18n="sav_km_label">Kunlik oʻrtacha masofa</label>
+              <strong id="savKmDisplay">60 km / kun</strong>
+            </div>
+            <input type="range" id="savKmRange" min="20" max="200" step="10" value="60" />
+          </div>
+        </div>
+
+        <div class="savings-metrics">
+          <div class="sav-box">
+            <span data-i18n="sav_month">Oylik tejamkorlik</span>
+            <strong id="savMonthVal">2 150 000 soʻm</strong>
+          </div>
+          <div class="sav-box">
+            <span data-i18n="sav_year">Yillik tejamkorlik</span>
+            <strong id="savYearVal">25 800 000 soʻm</strong>
+          </div>
+          <div class="sav-box highlight">
+            <span data-i18n="sav_5year">5 yillik umumiy foyda</span>
+            <strong id="sav5YearVal">129 000 000 soʻm</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credit & Leasing Calculator -->
+  <section class="section section-gray" id="calculator">
+    <div class="container">
+      <div class="calc-card">
+        <div class="calc-left">
+          <span class="section-kicker" data-i18n="calc_kicker">MOLIYAVIY DASTURLAR</span>
+          <h2 class="section-title" data-i18n="calc_title">Avtokredit va Lizing kalkulyatori</h2>
+          <p class="calc-sub" data-i18n="calc_sub">Rasmiy hamkor banklar orqali qulay shartlarda xarid qiling.</p>
+
+          <div class="calc-field">
+            <div class="calc-field-head">
+              <label for="calcPriceRange" data-i18n="calc_car_price">Avtomobil narxi</label>
+              <strong id="calcPriceDisplay">759 900 000 soʻm</strong>
+            </div>
+            <input type="range" id="calcPriceRange" min="550000000" max="1250000000" step="10000000" value="759900000" />
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-field-head">
+              <label for="calcDownRange" data-i18n="calc_down">Boshlangʻich toʻlov</label>
+              <strong id="calcDownDisplay">30% (227 970 000 soʻm)</strong>
+            </div>
+            <input type="range" id="calcDownRange" min="20" max="70" step="5" value="30" />
+          </div>
+
+          <div class="calc-field">
+            <div class="calc-field-head">
+              <label data-i18n="calc_term">Muddat (oy)</label>
+              <strong id="calcTermDisplay">36 oy</strong>
+            </div>
+            <div class="term-pills" id="calcTermPills">
+              <button class="term-btn" data-term="12">12 oy</button>
+              <button class="term-btn" data-term="24">24 oy</button>
+              <button class="term-btn active" data-term="36">36 oy</button>
+              <button class="term-btn" data-term="48">48 oy</button>
+              <button class="term-btn" data-term="60">60 oy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-right">
+          <div class="calc-result-box">
+            <span class="calc-res-label" data-i18n="calc_monthly">Oylik toʻlov (taxminiy)</span>
+            <div class="calc-res-amount" id="calcMonthlyDisplay">19 250 000 soʻm</div>
+            <div class="calc-res-usd" id="calcMonthlyUsd">≈ $1,515 / oy</div>
+
+            <div class="calc-breakdown">
+              <div class="cb-row">
+                <span data-i18n="calc_loan_sum">Kredit summasi</span>
+                <strong id="calcLoanSum">531 930 000 soʻm</strong>
+              </div>
+              <div class="cb-row">
+                <span data-i18n="calc_rate">Yillik foiz stavkasi</span>
+                <strong>18%</strong>
+              </div>
+              <div class="cb-row">
+                <span data-i18n="calc_docs">Kerakli hujjatlar</span>
+                <strong data-i18n="calc_docs_val">Pasport / ID-karta</strong>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn btn-primary btn-block" id="calcApplyBtn" data-i18n="calc_apply">Kreditga ariza qoldirish</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trade-In Program Section -->
+  <section class="section section-light" id="tradein">
+    <div class="container">
+      <div class="tradein-card">
+        <div class="tradein-info">
+          <span class="section-kicker" data-i18n="ti_kicker">TRADE-IN DASTURI</span>
+          <h2 class="section-title" data-i18n="ti_title">Eski avtomobilingizni yangi Li Auto ga almashtiring</h2>
+          <p class="tradein-desc" data-i18n="ti_desc">
+            Joriy avtomobilingizni 1 kun ichida rasmiy baholating va uning qiymatini yangi Li Auto uchun boshlangʻich toʻlov sifatida ishlating.
+          </p>
+          <div class="tradein-steps">
+            <div class="ti-step"><span>01</span><strong data-i18n="ti_s1">Onlayn taxminiy baholash</strong></div>
+            <div class="ti-step"><span>02</span><strong data-i18n="ti_s2">Shourumda 30 daqiqalik texnik koʻrik</strong></div>
+            <div class="ti-step"><span>03</span><strong data-i18n="ti_s3">Shu kunning oʻzida yangi Li Auto bilan chiqing</strong></div>
+          </div>
+        </div>
+
+        <div class="tradein-calc">
+          <div class="form-group">
+            <label for="tiBrand" data-i18n="ti_car_label">Joriy avtomobilingiz</label>
+            <select id="tiBrand">
+              <option value="290000000">Chevrolet Malibu 2</option>
+              <option value="225000000">Chevrolet Tracker / Onix</option>
+              <option value="340000000">BYD Song Plus / Chazor</option>
+              <option value="360000000">Kia K5 / Sportage</option>
+              <option value="420000000">Toyota Camry / Prado</option>
+              <option value="260000000">Boshqa avtomobil</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tiYear" data-i18n="ti_year_label">Ishlab chiqarilgan yili</label>
+              <select id="tiYear">
+                <option value="1.08">2024 – 2025</option>
+                <option value="1.0" selected>2022 – 2023</option>
+                <option value="0.88">2020 – 2021</option>
+                <option value="0.76">2018 – 2019</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tiCond" data-i18n="ti_cond_label">Texnik holati</label>
+              <select id="tiCond">
+                <option value="1.05">Aʼlo (Boʻyalmagan)</option>
+                <option value="1.0" selected>Yaxshi</option>
+                <option value="0.88">Oʻrta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ti-result">
+            <span data-i18n="ti_est_label">Taxminiy Trade-In bahosi:</span>
+            <strong id="tiEstPrice">290 000 000 soʻm</strong>
+            <small id="tiEstUsd">≈ $22,889</small>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="tiApplyBtn" data-i18n="ti_btn">
+            Trade-In boʻyicha ariza yuborish
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Dealer & Service Benefits -->
+  <section class="section section-dark" id="service">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker" data-i18n="srv_kicker">RASMIY KAFOLAT VA SERVIS</span>
+        <h2 class="section-title" data-i18n="srv_title">Nega aynan rasmiy diler?</h2>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🛡️</div>
+          <h3 data-i18n="srv_1_t">5 Yil Rasmiy Kafolat</h3>
+          <p data-i18n="srv_1_d">Avtomobil va asosiy batareya tizimi uchun zavod tomonidan tasdiqlangan rasmiy kafolat va texnik yordam.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🔑</div>
+          <h3 data-i18n="srv_2_t">Rasmiy Master-Akkaunt</h3>
+          <p data-i18n="srv_2_d">Hech qanday blokirovkasiz Oʻzbekistonga moslashtirilgan dasturiy taʼminot, OTA yangilanishlar va mobil ilova.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🔧</div>
+          <h3 data-i18n="srv_3_t">Sertifikatlangan Servis</h3>
+          <p data-i18n="srv_3_d">Toshkent markazida original ehtiyot qismlar ombori va Li Auto mutaxassislari tomonidan xizmat koʻrsatish.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <h3 data-i18n="srv_4_t">Zaryadlash Infratuzilmasi</h3>
+          <p data-i18n="srv_4_d">Har bir xaridorga uy uchun original 7 kVt quvvatlash qurilmasi va oʻrnatish boʻyicha konsultatsiya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section class="section section-light" id="reviews">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker" data-i18n="rev_kicker">MIJOZLAR FIKRI</span>
+        <h2 class="section-title" data-i18n="rev_title">Oʻzbekistondagi Li Auto egalari nima deydi?</h2>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid">
+        <!-- Populated by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section section-gray" id="faq">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-kicker" data-i18n="faq_kicker">SAVOL-JAVOBLAR</span>
+        <h2 class="section-title" data-i18n="faq_title">Koʻp beriladigan savollar</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <!-- Populated by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Drive & Contact Section -->
+  <section class="section section-light" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-kicker" data-i18n="cnt_kicker">SHOURUM VA ALOQA</span>
+          <h2 class="section-title" data-i18n="cnt_title">Test-drayvga yoziling</h2>
+          <p class="contact-lead" data-i18n="cnt_lead">
+            Toshkentdagi rasmiy Li Auto shourumiga tashrif buyuring va avtomobil imkoniyatlarini shaxsan sinab koʻring.
+          </p>
+
+          <div class="contact-cards">
+            <div class="c-item">
+              <span class="c-label" data-i18n="cnt_addr_l">Manzil</span>
+              <strong data-i18n="cnt_addr_v">Toshkent sh., Shayxontohur tumani, Furqat koʻchasi (A06, A08 bloklar)</strong>
+              <span class="c-hint" data-i18n="cnt_landmark">Moʻljal: Xalqlar Doʻstligi metro bekati</span>
+            </div>
+            <div class="c-item">
+              <span class="c-label" data-i18n="cnt_phone_l">Telefon</span>
+              <a href="tel:+998781204455"><strong>+998 78 120-44-55</strong></a>
+            </div>
+            <div class="c-item">
+              <span class="c-label">Email</span>
+              <a href="mailto:info@liauto.com.uz"><strong>info@liauto.com.uz</strong></a>
+            </div>
+            <div class="c-item">
+              <span class="c-label" data-i18n="cnt_hours_l">Ish vaqti</span>
+              <strong data-i18n="cnt_hours_v">Har kuni, 09:00 – 21:00</strong>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="Li Auto Toshkent Shourumi Xaritasi"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=69.2355%2C41.3075%2C69.2475%2C41.3145&layer=mapnik&marker=41.3111%2C69.2415"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <form class="contact-form" id="testDriveForm">
+          <h3 data-i18n="form_title">Ariza qoldirish</h3>
+          <div class="form-group">
+            <label for="leadName" data-i18n="form_name">Ismingiz</label>
+            <input type="text" id="leadName" placeholder="Masalan: Jasurbek Alimov" required />
+          </div>
+          <div class="form-group">
+            <label for="leadPhone" data-i18n="form_phone">Telefon raqamingiz</label>
+            <input type="tel" id="leadPhone" placeholder="+998 90 123 45 67" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="leadModel" data-i18n="form_model">Qiziqtirgan model</label>
+              <select id="leadModel">
+                <option value="Li L6">Li L6</option>
+                <option value="Li L7" selected>Li L7</option>
+                <option value="Li L8">Li L8</option>
+                <option value="Li L9">Li L9</option>
+                <option value="Li i8">Li i8</option>
+                <option value="Li MEGA">Li MEGA</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="leadDate" data-i18n="form_date">Qulay sana</label>
+              <input type="date" id="leadDate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="leadNote" data-i18n="form_note">Qoʻshimcha izoh (ixtiyoriy)</label>
+            <textarea id="leadNote" rows="3" placeholder="Komplektatsiya yoki kredit haqida savolingiz..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" data-i18n="form_submit">
+            Soʻrov yuborish
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark">LI</span>
+          <div class="logo-text">
+            <span class="logo-brand">Li Auto Oʻzbekiston</span>
+            <span class="logo-sub">Vector Auto Holding • Prototip</span>
+          </div>
+        </div>
+        <p class="footer-note" data-i18n="footer_note">
+          Ushbu veb-sayt liauto.com.uz platformasining interaktiv prototipi hisoblanadi. Narxlar va texnik koʻrsatkichlar maʼlumot sifatida keltirilgan.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#models" data-i18n="nav_models">Modellar</a>
+        <a href="#configurator" data-i18n="nav_config">Konfigurator</a>
+        <a href="#calculator" data-i18n="nav_credit">Kredit</a>
+        <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 Li Auto Uzbekistan Prototype.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vehicle Details Modal -->
+  <div class="modal-backdrop" id="carModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Yopish">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating Concierge Widget -->
+  <div class="concierge" id="concierge">
+    <div class="concierge-menu" id="conciergeMenu">
+      <a href="tel:+998781204455" class="concierge-item">📞 +998 78 120-44-55</a>
+      <a href="https://t.me/liauto_uz" target="_blank" rel="noopener" class="concierge-item">✈️ Telegram: @liauto_uz</a>
+      <a href="#contact" class="concierge-item" data-i18n="btn_testdrive">🚘 Test-drayv</a>
+      <a href="#" class="concierge-item" data-i18n="btn_top">⬆️ Tepaga</a>
+    </div>
+    <button class="concierge-fab" id="conciergeFab" type="button" aria-label="Tezkor aloqa">
+      💬
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
