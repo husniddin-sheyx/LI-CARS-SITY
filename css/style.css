@@ -611,14 +611,16 @@ img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transition: filter 0.35s ease, transform 0.35s ease;
+  position: relative;
+  z-index: 1;
 }
 .config-color-tint {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  mix-blend-mode: soft-light;
-  opacity: 0.35;
-  transition: background 0.35s ease;
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 .config-badge {
   position: absolute;

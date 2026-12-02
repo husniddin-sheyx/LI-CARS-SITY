@@ -211,11 +211,11 @@ const CARS = [
 ];
 
 const EXT_COLORS = [
-  { id: 'black', nameUz: 'Qora Obsidiyan', nameRu: 'Чёрный обсидиан', hex: '#141619', tint: 'transparent' },
-  { id: 'white', nameUz: 'Marvarid Oq', nameRu: 'Жемчужно-белый', hex: '#f3f4f6', tint: '#ffffff' },
-  { id: 'emerald', nameUz: 'Zumrad Yashil', nameRu: 'Изумрудный', hex: '#1f3a34', tint: '#1f4e43' },
-  { id: 'silver', nameUz: 'Titan Kulrang', nameRu: 'Титановый серый', hex: '#6b7280', tint: '#9ca3af' },
-  { id: 'gold', nameUz: 'Shampan Oltin', nameRu: 'Шампань золото', hex: '#c59b6d', tint: '#c59b6d' }
+  { id: 'black', nameUz: 'Qora Obsidiyan', nameRu: 'Чёрный обсидиан', hex: '#141619', filter: 'brightness(0.28) contrast(1.35) saturate(0.2)' },
+  { id: 'white', nameUz: 'Marvarid Oq', nameRu: 'Жемчужно-белый', hex: '#f3f4f6', filter: 'brightness(1.06) saturate(0.95) contrast(1.02)' },
+  { id: 'emerald', nameUz: 'Zumrad Yashil', nameRu: 'Изумрудный', hex: '#1f3a34', filter: 'sepia(1) hue-rotate(108deg) saturate(1.8) brightness(0.55) contrast(1.18)' },
+  { id: 'silver', nameUz: 'Titan Kulrang', nameRu: 'Титановый серый', hex: '#6b7280', filter: 'brightness(0.68) contrast(1.15) saturate(0.1)' },
+  { id: 'gold', nameUz: 'Shampan Oltin', nameRu: 'Шампань золото', hex: '#c59b6d', filter: 'sepia(0.85) hue-rotate(5deg) saturate(1.5) brightness(0.88) contrast(1.08)' }
 ];
 
 const INT_COLORS = [
@@ -718,8 +718,9 @@ function renderConfigurator() {
 
   const totalUzs = car.basePriceUzs + trim.addUzs;
 
-  document.getElementById('cfgImage').src = car.image;
-  document.getElementById('cfgColorTint').style.background = ext.tint;
+  const cfgImg = document.getElementById('cfgImage');
+  cfgImg.src = car.image;
+  cfgImg.style.filter = ext.filter || 'none';
   document.getElementById('cfgBadge').textContent = `${car.category.toUpperCase()} • ${car.seats} ${currentLang === 'uz' ? 'oʻrin' : 'мест'}`;
   document.getElementById('cfgTitle').textContent = `${car.name} ${trim.name}`;
   document.getElementById('cfgSubtitle').textContent = `${currentLang === 'uz' ? ext.nameUz : ext.nameRu} • ${currentLang === 'uz' ? interior.nameUz : interior.nameRu}`;
